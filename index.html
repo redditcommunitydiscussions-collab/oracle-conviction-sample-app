@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oracle Conviction Sample App</title>
+    <style>
+      :root {
+        --bg: #f2f5f7;
+        --ink: #121b23;
+        --muted: #5d6c78;
+        --card: #ffffff;
+        --line: #d8e1e8;
+        --accent: #0a84ff;
+        --accent-ink: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 10%, #deebf7 0%, transparent 45%),
+          radial-gradient(circle at 90% 0%, #e9f4ff 0%, transparent 40%),
+          var(--bg);
+      }
+
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 18px 40px;
+      }
+
+      .hero {
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 8px 24px rgba(17, 41, 59, 0.07);
+      }
+
+      .tag {
+        display: inline-block;
+        margin: 0 0 10px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid #c9dbef;
+        color: #245c93;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(24px, 4.4vw, 38px);
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        max-width: 760px;
+        line-height: 1.45;
+      }
+
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(18, 27, 35, 0.06);
+        transform: translateY(12px);
+        opacity: 0;
+        animation: rise 0.45s ease forwards;
+      }
+
+      .card img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        background: #e6eef5;
+      }
+
+      .card-body {
+        padding: 14px;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      .card p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn {
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: transform 0.15s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        color: var(--accent-ink);
+        background: var(--accent);
+      }
+
+      .btn-ghost {
+        color: #23405f;
+        border: 1px solid #b7cce0;
+        background: #f7fbff;
+      }
+
+      .foot {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @keyframes rise {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <span class="tag">Sample App</span>
+        <h1>Oracle Conviction Model Showcase</h1>
+        <p class="subtitle">
+          A single-page launcher for the six generated model views. Open any prototype in a new tab,
+          or browse source HTML directly.
+        </p>
+      </section>
+      <section class="grid" id="cards"></section>
+      <p class="foot">
+        Tip: host this directory as static files (GitHub Pages, Netlify, Vercel, or `python3 -m http.server`).
+      </p>
+    </main>
+
+    <script>
+      const items = [
+        {
+          name: "Minimalist Search Entry",
+          desc: "Editorial-style search entry surface.",
+          dir: "minimalist_search_entry",
+        },
+        {
+          name: "Named Tension Conviction Dashboard",
+          desc: "Conviction dashboard with named tensions.",
+          dir: "named_tension_conviction_dashboard",
+        },
+        {
+          name: "Oracle Structural Tensions Summary",
+          desc: "Narrative summary of structural tensions.",
+          dir: "oracle_structural_tensions_summary",
+        },
+        {
+          name: "Oracle Balance Analysis",
+          desc: "Balance-focused analysis composition.",
+          dir: "oracle_balance_analysis",
+        },
+        {
+          name: "Inline Tension Expansion View",
+          desc: "Inline detailed expansion for tensions.",
+          dir: "inline_tension_expansion_view",
+        },
+        {
+          name: "Final Judgment Lenses",
+          desc: "Desktop judgment view with lens framing.",
+          dir: "final_judgment_lenses_desktop",
+        },
+      ];
+
+      const root = "stitch_oracle_conviction_summary";
+      const cards = document.getElementById("cards");
+
+      items.forEach((item, i) => {
+        const screen = `${root}/${item.dir}/screen.png`;
+        const page = `${root}/${item.dir}/code.html`;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.style.animationDelay = `${i * 80}ms`;
+        card.innerHTML = `
+          <img src="${screen}" alt="${item.name} preview" loading="lazy" />
+          <div class="card-body">
+            <h2>${item.name}</h2>
+            <p>${item.desc}</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="${page}" target="_blank" rel="noopener noreferrer">Open Prototype</a>
+              <a class="btn btn-ghost" href="${page}">Open Source HTML</a>
+            </div>
+          </div>
+        `;
+        cards.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

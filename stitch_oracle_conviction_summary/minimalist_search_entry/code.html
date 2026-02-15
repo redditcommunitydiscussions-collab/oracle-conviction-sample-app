@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimalist Search | Editorial Investing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#ffffff",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1.2s ease-in-out infinite;
+        }
+        .editorial-underline {
+            background: linear-gradient(to right, #197fe6 0%, #197fe6 100%);
+            background-size: 0% 1px;
+            background-repeat: no-repeat;
+            background-position: left bottom;
+            transition: background-size 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .editorial-input-container:focus-within .editorial-underline {
+            background-size: 100% 1px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased h-screen w-full flex flex-col overflow-hidden">
+<!-- Main Search Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-6">
+<div class="w-full max-w-2xl text-center space-y-12">
+<!-- Headline -->
+<h1 class="text-black dark:text-white text-lg md:text-xl font-medium tracking-tight">
+                Search by ticker or company name
+            </h1>
+<!-- Editorial Search Field -->
+<div class="relative editorial-input-container group cursor-text">
+<div class="flex items-center justify-center text-5xl md:text-7xl lg:text-8xl tracking-tighter text-black dark:text-white font-normal">
+<span class="opacity-100">ORCL</span>
+<span class="w-[3px] h-[50px] md:h-[70px] lg:h-[80px] bg-primary ml-1 cursor-blink"></span>
+</div>
+<!-- Underline -->
+<div class="mt-6 w-full h-px bg-gray-100 dark:bg-gray-800 relative">
+<div class="editorial-underline absolute inset-0 w-full h-px"></div>
+</div>
+</div>
+<!-- Hint (Desktop Adaptation) -->
+<div class="pt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+<p class="text-xs uppercase tracking-widest text-gray-400 dark:text-gray-500 font-medium">
+                    Press Enter to Begin
+                </p>
+</div>
+</div>
+</main>
+<!-- Simulated iOS Keyboard (Visual Representation for Desktop Minimalist Feel) -->
+<!-- This section creates the focused "Mobile-in-Desktop" vibe requested -->
+<div class="fixed bottom-0 left-0 right-0 bg-[#D1D5DB]/30 backdrop-blur-xl border-t border-gray-200/50 pt-2 pb-10 px-2 md:max-w-[420px] md:mx-auto md:rounded-t-3xl md:shadow-2xl">
+<div class="max-w-md mx-auto space-y-3">
+<!-- Row 1 -->
+<div class="flex justify-center gap-1.5 px-1">
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+</div>
+<!-- Row 2 -->
+<div class="flex justify-center gap-1.5 px-5">
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+</div>
+<!-- Row 3 -->
+<div class="flex justify-center gap-1.5 px-1">
+<div class="h-10 w-12 bg-gray-300 dark:bg-gray-600 rounded-md shadow-sm flex items-center justify-center">
+<svg class="w-5 h-5 opacity-40" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"></path></svg>
+</div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 flex-1 bg-white dark:bg-gray-700 rounded-md shadow-sm"></div>
+<div class="h-10 w-12 bg-gray-300 dark:bg-gray-600 rounded-md shadow-sm flex items-center justify-center">
+<svg class="w-5 h-5 opacity-40" fill="currentColor" viewbox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H7.07L2.4 12l4.66-7H22v14zm-11.59-2L14 13.41 17.59 17 19 15.59 15.41 12 19 8.41 17.59 7 14 10.59 10.41 7 9 8.41 12.59 12 9 15.59z"></path></svg>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex justify-center gap-1.5 px-1">
+<div class="h-10 w-20 bg-gray-300 dark:bg-gray-600 rounded-md shadow-sm flex items-center justify-center text-xs font-medium uppercase opacity-60">123</div>
+<div class="h-10 flex-[3] bg-white dark:bg-gray-700 rounded-md shadow-sm flex items-center justify-center text-xs font-medium opacity-40">space</div>
+<div class="h-10 flex-[1.5] bg-primary rounded-md shadow-sm flex items-center justify-center text-white text-sm font-medium">Search</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full py-6 flex justify-center bg-white/80 dark:bg-background-dark/80 backdrop-blur-sm z-50">
+<p class="text-[10px] md:text-xs tracking-[0.2em] font-light text-gray-400 dark:text-gray-500 uppercase">
+            Minimalist Investing for Her · Editorial Series
+        </p>
+</footer>
+</body></html>

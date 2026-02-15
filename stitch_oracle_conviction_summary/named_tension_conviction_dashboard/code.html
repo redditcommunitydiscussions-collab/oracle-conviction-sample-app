@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Named Tension Conviction Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "status-green": "#22c55e",
+                        "status-amber": "#f59e0b",
+                        "status-red": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tension-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6">
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-primary w-8 h-8 rounded flex items-center justify-center text-white">
+<span class="material-icons text-sm">anchor</span>
+</div>
+<span class="font-bold text-lg tracking-tight">Conviction</span>
+</div>
+<nav class="space-y-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-icons text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons text-[20px]">auto_stories</span>
+<span>Narratives</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons text-[20px]">analytics</span>
+<span>Theses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons text-[20px]">settings</span>
+<span>Framework</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img alt="User Avatar" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa2aEjnfTTrk9CbodMlc3SqCSLuGaNBzFDWi6E-3o_TLvo8WVJZ4XwCY4AH2uYh0JDeCeNMYTS_ItJQPom51NTkv45gznYtfqeuNMpbiN1ty-RpF6p3dulr-FjKkNZHfULdizvrjYgkRMxPw3oeCYu_CMchBUKM9wH2Qlgt7050pmZC2vDNbfDwmFTd71ufmArHt89IfS5UAVkur3oGPTiboni2SIJHv0KEShdzVeqNRu8wTIwLU1gN-aRl-LCkujonMhSF_erxuVx"/>
+</div>
+<div class="text-sm">
+<p class="font-semibold">Alex Rivers</p>
+<p class="text-xs text-slate-500">Premium Strategist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto">
+<!-- Top Utility Bar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 py-4">
+<div class="max-w-3xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-slate-600 dark:text-slate-400">
+<span class="material-icons">menu</span>
+</button>
+<span class="text-xs font-bold uppercase tracking-widest text-primary">Invest with Intent</span>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg shadow-primary/20">
+<span class="material-icons">add</span>
+</button>
+</div>
+</header>
+<div class="max-w-3xl mx-auto px-6 py-12">
+<!-- Hero Section -->
+<div class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight mb-4">Your Convictions</h1>
+<p class="text-lg text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Track the structural strength of your portfolio. <br class="hidden sm:block"/>
+                        Anchor your capital in narrative-driven tensions.
+                    </p>
+</div>
+<!-- Conviction Card Stack -->
+<div class="space-y-6">
+<!-- ORCL Card -->
+<div class="tension-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-[20px] shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-mono font-bold text-xs px-2 py-1 rounded">ORCL</span>
+<span class="text-xs font-medium text-slate-400">Oracle Corporation</span>
+</div>
+<span class="bg-status-amber/10 text-status-amber text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-status-amber"></span>
+                                Testing Pivot
+                            </span>
+</div>
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                            The Cockroach Debt
+                        </h2>
+<div class="mt-4 flex items-center justify-between text-xs text-slate-400 font-medium">
+<span class="flex items-center gap-1"><span class="material-icons text-sm">schedule</span> Updated 2d ago</span>
+<span class="flex items-center gap-1 uppercase tracking-tighter">Thesis Confidence: 68%</span>
+</div>
+</div>
+<!-- SBUX Card -->
+<div class="tension-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-[20px] shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-mono font-bold text-xs px-2 py-1 rounded">SBUX</span>
+<span class="text-xs font-medium text-slate-400">Starbucks Co.</span>
+</div>
+<span class="bg-status-red/10 text-status-red text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-status-red"></span>
+                                Fragile State
+                            </span>
+</div>
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                            The Brand Fatigue Cycle
+                        </h2>
+<div class="mt-4 flex items-center justify-between text-xs text-slate-400 font-medium">
+<span class="flex items-center gap-1"><span class="material-icons text-sm">schedule</span> Updated 4h ago</span>
+<span class="flex items-center gap-1 uppercase tracking-tighter">Thesis Confidence: 42%</span>
+</div>
+</div>
+<!-- AMZN Card -->
+<div class="tension-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-[20px] shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-mono font-bold text-xs px-2 py-1 rounded">AMZN</span>
+<span class="text-xs font-medium text-slate-400">Amazon.com, Inc.</span>
+</div>
+<span class="bg-status-green/10 text-status-green text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-status-green"></span>
+                                Structural Flywheel
+                            </span>
+</div>
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                            The Logistics Flywheel
+                        </h2>
+<div class="mt-4 flex items-center justify-between text-xs text-slate-400 font-medium">
+<span class="flex items-center gap-1"><span class="material-icons text-sm">schedule</span> Updated 1w ago</span>
+<span class="flex items-center gap-1 uppercase tracking-tighter">Thesis Confidence: 91%</span>
+</div>
+</div>
+<!-- TSLA Card -->
+<div class="tension-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-[20px] shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-mono font-bold text-xs px-2 py-1 rounded">TSLA</span>
+<span class="text-xs font-medium text-slate-400">Tesla Motors</span>
+</div>
+<span class="bg-status-amber/10 text-status-amber text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-status-amber"></span>
+                                Narrative Divergence
+                            </span>
+</div>
+<h2 class="text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                            The Robotaxi Paradox
+                        </h2>
+<div class="mt-4 flex items-center justify-between text-xs text-slate-400 font-medium">
+<span class="flex items-center gap-1"><span class="material-icons text-sm">schedule</span> Updated 3d ago</span>
+<span class="flex items-center gap-1 uppercase tracking-tighter">Thesis Confidence: 55%</span>
+</div>
+</div>
+</div>
+<!-- Footer / Empty State Prompt -->
+<div class="mt-16 text-center py-12 border-t border-dashed border-slate-300 dark:border-slate-700">
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Every great position starts with an unshakeable narrative anchor.</p>
+<button class="inline-flex items-center gap-2 text-primary font-bold hover:underline">
+<span class="material-icons">add_circle_outline</span>
+                        Add New Narrative Anchor
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

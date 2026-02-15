@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#197fe6",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111921",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .editorial-border { border-color: rgba(25, 127, 230, 0.1); }
+  </style>
+<title>Oracle Balance Analysis</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<!-- Header Section -->
+<header class="w-full max-w-5xl mx-auto px-6 pt-12 pb-8 border-b editorial-border">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-4">
+<!-- Breadcrumb -->
+<nav class="flex items-center space-x-2 text-xs uppercase tracking-widest text-primary font-semibold">
+<span class="opacity-60">My Convictions</span>
+<span class="opacity-60">/</span>
+<span>Oracle</span>
+</nav>
+<!-- Title & Status -->
+<div class="flex items-center gap-4">
+<h1 class="text-4xl font-light tracking-tight">Oracle Corporation</h1>
+<span class="bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 px-3 py-1 rounded text-xs font-bold tracking-widest flex items-center gap-1.5">
+<span class="material-icons text-sm">warning</span>
+            STRESSED
+          </span>
+</div>
+<div class="text-slate-500 dark:text-slate-400 font-medium">
+          NYSE: ORCL
+        </div>
+</div>
+<div class="text-xs text-slate-400 dark:text-slate-500 font-medium italic">
+        Last reviewed 2 days ago
+      </div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-5xl mx-auto px-6 py-16">
+<!-- Section Intro -->
+<div class="mb-16">
+<h2 class="text-5xl font-light mb-4">Balance</h2>
+<p class="text-xl text-slate-500 dark:text-slate-400 font-light leading-relaxed">
+        A clear look at what holds — and what strains.
+      </p>
+</div>
+<!-- Dual Column Analysis -->
+<div class="grid md:grid-cols-2 gap-16 lg:gap-24">
+<!-- Positive Column -->
+<section class="space-y-8">
+<div class="flex items-center gap-3 border-b pb-4 border-slate-200 dark:border-slate-800">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div>
+<h3 class="text-lg font-medium tracking-tight">What Still Works</h3>
+</div>
+<ul class="space-y-8">
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">Durable enterprise contracts</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              Legacy infrastructure dependencies ensure a steady stream of recurring revenue from Fortune 500 partners.
+            </p>
+</li>
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">High gross margins</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              Efficient operations and software-first delivery maintain industry-leading profitability ratios.
+            </p>
+</li>
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">Sticky customer integrations</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              High switching costs and deep technical debt in customer systems provide a resilient moat.
+            </p>
+</li>
+</ul>
+</section>
+<!-- Warning Column -->
+<section class="space-y-8">
+<div class="flex items-center gap-3 border-b pb-4 border-slate-200 dark:border-slate-800">
+<div class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]"></div>
+<h3 class="text-lg font-medium tracking-tight">What’s Pressured</h3>
+</div>
+<ul class="space-y-8">
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">Hidden long-term obligations</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              Debt-fueled acquisitions and capital lease structures are beginning to impact cash flow flexibility.
+            </p>
+</li>
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">Supplier dependence on Nvidia</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              Over-reliance on a single hardware vendor for cloud expansion introduces significant procurement risk.
+            </p>
+</li>
+<li class="group">
+<h4 class="text-slate-800 dark:text-slate-200 font-medium mb-2">Backlog concentration risk</h4>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              Revenue future is heavily weighted toward a few massive contracts that face renewal pressure.
+            </p>
+</li>
+</ul>
+</section>
+</div>
+<!-- Synthesis Statement -->
+<div class="mt-24 pt-16 border-t editorial-border text-center max-w-2xl mx-auto">
+<p class="text-2xl font-light italic leading-relaxed text-slate-700 dark:text-slate-300">
+        "This business is not failing. <br/>But it is carrying structural weight."
+      </p>
+</div>
+</main>
+<!-- Footer Navigation -->
+<footer class="w-full max-w-5xl mx-auto px-6 py-12 flex flex-col sm:flex-row justify-between items-center gap-6">
+<a class="group flex items-center text-primary font-medium transition-all hover:gap-2" href="#">
+      View Final Judgment
+      <span class="material-icons text-lg ml-1 group-hover:ml-2 transition-all">arrow_forward</span>
+</a>
+<button class="px-6 py-3 text-sm font-medium border border-slate-300 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+      Request Full Report
+    </button>
+</footer>
+<!-- Visual Accent: Subtle Abstract Gradient -->
+<div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] opacity-10 dark:opacity-[0.03] pointer-events-none overflow-hidden">
+<div class="w-full h-full bg-gradient-to-br from-primary to-transparent blur-3xl rounded-full" data-alt="Soft blue abstract ambient gradient background"></div>
+</div>
+</body></html>
